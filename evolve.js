@@ -41,7 +41,9 @@ const flyer = brain => ({ brain, y: H / 2, vy: 0, alive: true, score: 0, fitness
 export class World {
   constructor() { this.restart(); }
 
-  restart() {
+  // `narrow` makes every gap that many units tighter than the one before it.
+  restart(narrow = 0) {
+    this.narrow = narrow;
     this.gen = 1;
     this.history = [];               // one { best, mean } per finished generation
     this.begin(Array.from({ length: POP }, newBrain));
@@ -54,15 +56,15 @@ export class World {
     this.flock = brains.map(flyer);
   }
 
-  // Same brains, fresh course, one human.
+  // Same brains, fresh course, plus one human who has not taken off yet.
   challenge() {
     this.begin(this.flock.map(f => f.brain));
     this.player = flyer(null);
-    this.flap();
   }
 
   flap() { if (this.player?.alive) this.player.vy = FLAP; }
 
+  gap(i) { return Math.max(76, GAP - i * this.narrow); }
   barX(i) { return FIRST + i * SPACING; }
   gapY(i) {
     while (this.gaps.length <= i) this.gaps.push(100 + rand() * (H - 200));
@@ -78,7 +80,7 @@ export class World {
     this.t++;
     const x = this.t * SPEED;
     const i = Math.max(0, Math.ceil((x - R - BAR_W - FIRST) / SPACING)); // next bar not yet cleared
-    const left = this.barX(i), mid = this.gapY(i), top = mid - GAP / 2, bottom = mid + GAP / 2;
+    const left = this.barX(i), mid = this.gapY(i), top = mid - this.gap(i) / 2, bottom = mid + this.gap(i) / 2;
     const inBar = x + R > left && x - R < left + BAR_W;
 
     for (const f of this.player ? [...this.flock, this.player] : this.flock) {
