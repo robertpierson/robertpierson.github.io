@@ -1,16 +1,20 @@
-import { World, H, R, POP, BAR_W, GAP, SPACING, FIRST, SPEED, CAP } from './evolve.js';
+import { World, H, R, POP, BAR_W, SPACING, FIRST, SPEED, CAP } from './evolve.js';
 
 const $ = id => document.getElementById(id);
 const css = getComputedStyle(document.documentElement);
 const color = name => css.getPropertyValue(name).trim();
-const INK = color('--ink'), GREEN = color('--green'), LEAF = color('--leaf'), MINT = color('--mint'), CREAM = color('--cream'), FIELD = color('--field');
+const INK = color('--ink'), GREEN = color('--green'), LEAF = color('--leaf'), MINT = color('--mint'), CREAM = color('--cream'), FIELD = color('--field'), SAND = color('--sand');
 
-const STEPS_PER_SECOND = 46;
+const PACE = 46, RACE_PACE = 56;    // simulation steps per second
+const WIN_PAUSE = 2.2;               // seconds to enjoy a won round
+const NARROW = 2.5;                 // in a race, each gap is this much tighter than the last
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const world = new World();
-const stage = $('stage'), note = $('note');
-let running = !calm, visible = true, racing = false, fade = 1, solvedRuns = 0;
+const stage = $('stage'), note = $('note'), say = $('say'), again = $('again');
+let running = !calm, visible = true, fade = 1, solvedRuns = 0;
+let mode = 'watch';                 // watch, ready (waiting for take-off), fly, won
+let wait = 0;
 
 /* ── drawing ─────────────────────────────────────────────────── */
 
@@ -33,11 +37,26 @@ function drawStage(lag) {
   const nose = view * (w < 700 ? 0.42 : 0.5);       // where the flock sits on screen
   const cam = (world.t - 1 + lag) * SPEED - nose;    // world x at the left edge
   g.scale(s, s);
+  // A hard landing shakes the stage for a moment.
+  const hit = world.player && !world.player.alive && !calm ? Math.max(0, 1 - (world.t - world.player.path.length) / 18) : 0;
+  g.translate(Math.sin(world.t * 2.1) * 9 * hit, Math.cos(world.t * 2.7) * 7 * hit);
   g.globalAlpha = fade;
+
+  if (mode !== 'watch') {
+    g.fillStyle = SAND;
+    g.font = `800 ${H * 0.8}px ${getComputedStyle(document.body).fontFamily}`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(world.player.score, view / 2, H * 0.54);
+    if (mode === 'fly') {
+      g.fillStyle = INK;
+      g.font = `600 17px ${getComputedStyle(document.body).fontFamily}`;
+      g.fillText(`${world.flying} of ${POP} still flying`, view / 2, 24);
+    }
+  }
 
   const first = Math.max(0, Math.floor((cam - FIRST - BAR_W) / SPACING));
   for (let i = first; world.barX(i) < cam + view; i++) {
-    const x = world.barX(i) - cam, mid = world.gapY(i), top = mid - GAP / 2, bottom = mid + GAP / 2;
+    const x = world.barX(i) - cam, mid = world.gapY(i), top = mid - world.gap(i) / 2, bottom = mid + world.gap(i) / 2;
     const haze = g.createLinearGradient(0, 0, 0, top);
     haze.addColorStop(0, 'rgba(159, 203, 170, 0)');
     haze.addColorStop(1, LEAF);
@@ -52,18 +71,18 @@ function drawStage(lag) {
     const end = f.path.length - 1;
     const from = Math.max(0, Math.floor(cam / SPEED));
     if (from >= end) return;
+    // Every point gets drawn. Skipping some makes the sharp dips flicker as the view scrolls.
     g.beginPath();
-    g.moveTo(from * SPEED - cam, f.path[from]);
-    for (let t = from + 3; t < end; t += 3) g.lineTo(t * SPEED - cam, f.path[t]);
-    g.lineTo(end * SPEED - cam, f.path[end]);
+    for (let t = from; t < end; t++) g.lineTo(t * SPEED - cam, f.path[t]);
+    g.lineTo(...tip(f));
     g.stroke();
   };
-  const head = (f, r) => {
+  const tip = f => {
     const t = f.path.length - 1, k = f.alive ? lag : 1;
-    const y = t ? f.path[t - 1] + (f.path[t] - f.path[t - 1]) * k : f.path[t];
-    const x = f.alive ? nose : t * SPEED - cam;
-    g.beginPath(); g.arc(x, y, r, 0, 7);
+    return [f.alive ? nose : t * SPEED - cam, t ? f.path[t - 1] + (f.path[t] - f.path[t - 1]) * k : f.path[t]];
   };
+  const head = (f, r) => { g.beginPath(); g.arc(...tip(f), r, 0, 7); };
+  const sinceCrash = f => world.t + lag - f.path.length;
 
   g.lineJoin = g.lineCap = 'round';
   g.lineWidth = 1.1;
@@ -86,12 +105,31 @@ function drawStage(lag) {
     g.fillStyle = GREEN;
     head(leader, R); g.fill();
   }
+  // Crashes send out a ring that fades.
+  for (const f of world.player ? [...world.flock, world.player] : world.flock) {
+    const age = sinceCrash(f);
+    if (f.alive || age > 26) continue;
+    g.globalAlpha = fade * (1 - age / 26) * 0.8;
+    g.strokeStyle = f === world.player ? INK : GREEN; g.lineWidth = 2;
+    head(f, 4 + age * (f === world.player ? 3 : 1)); g.stroke();
+  }
+  g.globalAlpha = fade;
   if (world.player) {
     g.strokeStyle = INK; g.lineWidth = 3;
     trail(world.player);
     g.fillStyle = '#fff';
     head(world.player, R + 2); g.fill(); g.stroke();
   }
+  if (mode === 'won') {
+    const [x, y] = tip(world.player), age = WIN_PAUSE - wait;
+    g.globalAlpha = Math.max(0, 1 - age / 1.6);
+    for (let i = 0; i < 48; i++) {
+      const a = i * 2.4, d = (70 + (i * 37) % 170) * (1 - Math.exp(-3 * age));
+      g.fillStyle = [GREEN, LEAF, FIELD, '#fff'][i % 4];
+      g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d + 70 * age * age, 3 + i % 4, 0, 7); g.fill();
+    }
+  }
+  g.globalAlpha = 1;
 }
 
 function drawHistory() {
@@ -164,12 +202,15 @@ function frame(now) {
   const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
   last = now;
   fade = Math.min(1, fade + dt * 2.5);
-  debt += dt * STEPS_PER_SECOND;
+  if (mode === 'won' && (wait -= dt) <= 0) { world.evolve(); newRound(); }
+  if (mode === 'watch' || mode === 'fly') debt += dt * (mode === 'fly' ? RACE_PACE : PACE);
   while (debt >= 1) {
     debt--;
     world.step();
-    if (racing && !world.player.alive) finishRace();
-    if (world.over) { nextGeneration(); break; }
+    if (mode === 'fly') {
+      if (!world.flying) { winRound(); break; }
+      if (!world.player.alive) loseRace();
+    } else if (world.over) { nextGeneration(); break; }
   }
   draw(Math.min(1, debt));
   requestAnimationFrame(frame);
@@ -179,6 +220,7 @@ function nextGeneration() {
   solvedRuns = world.best >= CAP ? solvedRuns + 1 : 0;
   // Once they have it figured out, wipe their memory so the next visitor sees them learn.
   if (solvedRuns === 2) { solvedRuns = 0; world.restart(); } else world.evolve();
+  world.narrow = 0;
   fade = debt = 0;
 }
 
@@ -194,38 +236,78 @@ function setRunning(on) {
   wake();
 }
 
+/* A race is a run of rounds. Outlast all sixty and they breed from that round and
+   come back better; crash while any of them is still flying and it is over. */
+
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const store = {
+  get best() { try { return +localStorage.getItem('best') || 0; } catch { return 0; } },
+  set best(n) { try { localStorage.setItem('best', n); } catch { /* private window: just not remembered */ } },
+};
+
+function setMode(next, text = '', button = false) {
+  mode = next;
+  say.textContent = text;
+  note.hidden = !text;
+  again.hidden = !button;
+  document.body.classList.toggle('racing', next !== 'watch');
+}
+
 function race() {
-  world.challenge();
-  racing = true;
-  debt = 0; fade = 0.3;
-  document.body.classList.add('racing');
-  note.textContent = 'You are the white one. Tap, click or press space to flap.';
-  stage.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
-  stage.focus({ preventScroll: true });
+  world.restart(NARROW);
+  solvedRuns = 0;
+  newRound();
+  stage.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
   setRunning(true);
 }
 
-function finishRace() {
-  racing = false;
-  document.body.classList.remove('racing');
-  const you = world.player.score, left = world.flying;
-  const bars = `${you} ${you === 1 ? 'bar' : 'bars'}`;
-  note.textContent = left
-    ? `You cleared ${bars}. ${left} of the networks ${left === 1 ? 'is' : 'are'} still going.`
-    : `You cleared ${bars} and outlasted all ${POP}. They will be better next generation.`;
+function newRound() {
+  world.challenge();
+  debt = 0; fade = 0.3;
+  setMode('ready', world.gen === 1
+    ? 'Generation 1 has never flown before. Outlast all sixty. Tap or press space to flap.'
+    : `Generation ${world.gen}. Tap or press space to take off.`);
+  stage.focus({ preventScroll: true });
 }
 
-$('race').onclick = race;
-$('again').onclick = race;
-$('pause').onclick = () => setRunning(!running);
-$('restart').onclick = () => { world.restart(); racing = false; document.body.classList.remove('racing'); note.textContent = ''; fade = solvedRuns = 0; if (running) wake(); else { fade = 1; draw(); } };
+function winRound() {
+  wait = WIN_PAUSE;
+  setMode('won', `You outlasted generation ${world.gen}. Its best twelve become the parents of the next one.`);
+}
 
-stage.addEventListener('pointerdown', e => { if (racing) { e.preventDefault(); world.flap(); } });
+function loseRace() {
+  const beaten = world.gen - 1, record = store.best;
+  if (beaten > record) store.best = beaten;
+  const result = beaten ? `You outlasted ${plural(beaten, 'generation')} before generation ${world.gen} beat you.` : 'Generation 1 beat you. It happens.';
+  const best = beaten > record ? (record ? ' That is your new best.' : '') : record ? ` Your best is ${record}.` : '';
+  setMode('watch', `${result}${best}`, true);
+  greet();
+  // Late taps from the race should not press the button.
+  again.disabled = true;
+  setTimeout(() => { again.disabled = false; again.focus({ preventScroll: true }); }, 800);
+}
+
+// Anyone who has beaten the flock gets a different question at the bottom of the page.
+function greet() {
+  if (store.best) $('ask').textContent = `You outlasted ${plural(store.best, 'generation')} of my AI. Want to build something?`;
+}
+
+function flap() {
+  if (mode === 'ready') setMode('fly');
+  if (mode === 'fly') world.flap();
+}
+
+$('race').onclick = again.onclick = race;
+$('pause').onclick = () => setRunning(!running);
+$('restart').onclick = () => { setMode('watch'); world.restart(); solvedRuns = 0; fade = 1; draw(); };
+
+stage.addEventListener('pointerdown', e => { if (mode !== 'watch') { e.preventDefault(); flap(); } });
 addEventListener('keydown', e => {
-  if (!racing || (e.code !== 'Space' && e.code !== 'ArrowUp')) return;
-  if (e.target.closest('button, a')) return;
+  if (mode === 'watch' || e.target.closest('button, a')) return;
+  if (e.code === 'Escape') setMode('watch');
+  if (e.code !== 'Space' && e.code !== 'ArrowUp') return;
   e.preventDefault();
-  if (!e.repeat) world.flap();
+  if (!e.repeat) flap();
 });
 
 new IntersectionObserver(entries => {
@@ -263,6 +345,7 @@ for (let i = 0; i < 12 && !(world.history.at(-1)?.best >= 3); i++) {
   world.evolve();
 }
 for (let i = 0; i < 90 && !world.over; i++) world.step();
+greet();
 draw();
 setRunning(running);
 document.fonts.ready.then(() => draw());
