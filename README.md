@@ -9,6 +9,7 @@ index.html   all the content
 styles.css   the design, with colors at the top as variables
 evolve.js    the simulation: sixty neural networks learning to fly
 main.js      draws the simulation, runs the race, labels the curriculum map
+shield.js    the Wafyr shield: a frequency slider over simulated data
 check.js     proves the networks still learn
 img/         product shots and the MoonlightC demo video
 og.png       1200x630 link preview card
@@ -40,6 +41,18 @@ for my school's AI & Machine Learning Club.
 
 It pauses when it is off screen, has a pause button, and does not start by
 itself for visitors who ask for reduced motion.
+
+## The race
+
+A race runs in rounds. Outlast all sixty and the best twelve breed from that
+round, so the next sixty fly better. Crash while any of them is still flying
+and it is over. Your best result stays in your own browser.
+
+## The shield
+
+The curve in `shield.js` is the simulated transmission of the wide-band Wafyr
+design. The rings and moving dots are a stylized illustration of it, not the
+real layout. Nothing has been fabricated or measured.
 
 ## Notes
 
