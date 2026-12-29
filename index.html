@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="module" src="main.js"></script>
+<script type="module" src="shield.js"></script>
 
 <script type="application/ld+json">
 {
@@ -39,7 +40,7 @@
   "url": "https://robertpierson.github.io/",
   "email": "mailto:robertpierson196@gmail.com",
   "jobTitle": "Full-stack developer",
-  "sameAs": ["https://github.com/robertpierson", "https://www.linkedin.com/in/robert-pierson-286515358"]
+  "sameAs": ["https://github.com/robertpierson", "https://devpost.com/robertpierson196", "https://www.linkedin.com/in/robert-pierson-286515358"]
 }
 </script>
 </head>
@@ -55,31 +56,35 @@
   </nav>
   <a href="https://www.linkedin.com/in/robert-pierson-286515358" rel="me noopener">LinkedIn</a>
   <a href="https://github.com/robertpierson" rel="me noopener">GitHub</a>
+  <a href="https://devpost.com/robertpierson196" rel="me noopener">Devpost</a>
 </header>
 
 <main id="main">
 
-  <section class="hero wrap" aria-label="Introduction">
-    <h1>Robert Pierson</h1>
-    <p class="lede">I build software and work on the business around it. Founder of ReEnvision, CTO at VYTL, and the developer of MoonlightC. Business administration comes first for me, then fintech, AI and full-stack development.</p>
-    <p class="actions">
-      <a class="btn solid" href="mailto:robertpierson196@gmail.com">Email me</a>
-      <button class="btn js-only" id="race" type="button">Race my AI</button>
-    </p>
-  </section>
-
-  <section id="experiment" aria-labelledby="exp-h">
+  <section id="experiment" aria-label="Introduction">
     <div class="stagebox js-only">
       <canvas id="stage" tabindex="-1" role="img" aria-label="A live simulation. Sixty small neural networks fly between green bars, each leaving a line behind it like a stock chart."></canvas>
-      <p id="note" aria-live="polite"></p>
+      <div id="note" hidden>
+        <p id="say" aria-live="polite"></p>
+        <button class="btn solid" id="again" type="button" hidden>Race again</button>
+      </div>
     </div>
 
-    <div class="band">
-      <div class="wrap band-grid">
-        <div class="band-text">
-          <h2 id="exp-h">Nobody taught them to fly.</h2>
-          <p>Those are sixty neural networks that start out with random wiring. Most hit the first bar. The best few survive and get copied with small changes, and the next sixty try again. Within a dozen or so generations they usually have it figured out.</p>
-          <p>It all runs in your browser, in plain JavaScript. I built the original for my school's AI &amp; Machine Learning Club, where I'm vice president and teach the build track. <a href="https://github.com/robertpierson/AICLubDemo" rel="noopener">The club version</a> also learns Snake.</p>
+    <div class="ground">
+      <div class="wrap hero">
+        <h1>Robert Pierson</h1>
+        <p class="lede">I build software and work on the business around it. Founder of ReEnvision, CTO at VYTL, and the developer of MoonlightC. Business administration comes first for me, then fintech, AI and full-stack development.</p>
+        <p class="actions">
+          <button class="btn js-only" id="race" type="button">Race my AI</button>
+          <a class="btn quiet" href="mailto:robertpierson196@gmail.com">Email me</a>
+        </p>
+      </div>
+
+      <div class="wrap lab">
+        <div class="lab-text">
+          <h2>Nobody taught them to fly.</h2>
+          <p>Those are sixty neural networks that start out with random wiring. Most hit the first bar. The best twelve get copied with small changes, and the next sixty try again. Within a dozen or so generations they usually have it figured out.</p>
+          <p>Race them and you start against generation one. Outlast all sixty and they learn from that round and come back better. It all runs in your browser, in plain JavaScript. I built the original for my school's AI &amp; Machine Learning Club, where I'm vice president. <a href="https://github.com/robertpierson/AICLubDemo" rel="noopener">The club version</a> also learns Snake.</p>
         </div>
         <figure class="js-only">
           <canvas id="history" role="img" aria-label="Bar chart of bars cleared in each generation"></canvas>
@@ -89,117 +94,156 @@
           <canvas id="brain" role="img" aria-label="Wiring diagram of the leading network"></canvas>
           <figcaption>Inside the leader: five things it senses, one decision.</figcaption>
         </figure>
-      </div>
-      <div class="wrap controls js-only">
-        <button class="btn" id="again" type="button">Race them</button>
-        <button class="btn quiet" id="pause" type="button">Pause</button>
-        <button class="btn quiet" id="restart" type="button">Start from nothing</button>
-        <p id="status"></p>
+        <div class="controls js-only">
+          <button class="btn quiet" id="pause" type="button">Pause</button>
+          <button class="btn quiet" id="restart" type="button">Start from nothing</button>
+          <p id="status"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="work" class="wrap" aria-labelledby="work-h">
-    <h2 id="work-h">Work</h2>
+  <article id="work" class="chapter wrap" aria-labelledby="mc-h">
+    <header>
+      <h2 id="mc-h">MoonlightC</h2>
+      <p class="pitch">Every AI in one window, free and open source.</p>
+    </header>
+    <video class="grow" controls muted playsinline preload="none" poster="img/moonlightc.webp" width="1440" height="900" aria-label="MoonlightC demo: planning a trip in chat, switching models, then building a tip calculator with a live preview. No sound.">
+      <source src="img/moonlightc.mp4" type="video/mp4">
+    </video>
+    <div class="cols">
+      <p class="big">The repository opened on October 13, 2026. By December 26 it was at version 0.6.95, with a web app, desktop apps for Windows, macOS and Linux, a Chrome extension and a remote control for your phone.</p>
+      <div>
+        <p>Chat with models from eleven providers using your own keys, or run local ones. Build an app beside the conversation and deploy it. Drive your PC from your phone, with approval on the PC first.</p>
+        <p class="links"><a href="https://github.com/robertpierson/moonlightc/releases/latest" rel="noopener">Download it</a> <a href="https://github.com/robertpierson/moonlightc" rel="noopener">Read the source</a></p>
+        <p class="stack">TypeScript, Next.js, Electron, Supabase. MIT license.</p>
+      </div>
+    </div>
+  </article>
 
-    <article class="flagship">
-      <video controls muted playsinline preload="none" poster="img/moonlightc.webp" width="1440" height="900" aria-label="MoonlightC demo: planning a trip in chat, switching models, then building a tip calculator with a live preview. No sound.">
-        <source src="img/moonlightc.mp4" type="video/mp4">
-      </video>
-      <div class="flagship-text">
-        <h3>MoonlightC</h3>
-        <p class="pitch">Every AI in one window.</p>
-        <div>
-          <p>Chat with models from eleven providers using your own keys, or run local ones. Build an app beside the conversation and deploy it. Control your PC from your phone, with approval on the PC first.</p>
-          <p>It runs on the web and as a desktop app for Windows, macOS and Linux. Free and open source under the MIT license.</p>
-          <p class="links"><a href="https://github.com/robertpierson/moonlightc/releases/latest" rel="noopener">Download it</a> <a href="https://github.com/robertpierson/moonlightc" rel="noopener">Read the source</a></p>
-          <p class="stack">TypeScript, Next.js, Electron, Supabase</p>
+  <article id="wafyr" aria-labelledby="wf-h">
+    <canvas id="field" class="js-only" role="img" aria-label="Animated field of dots. Waves spread from a qubit in the middle and hit a ring-shaped shield. Inside the blocked band, everything beyond the shield stays still."></canvas>
+    <div class="wrap wafyr-text">
+      <h2 id="wf-h">Wafyr</h2>
+      <p class="pitch">A shield that keeps a quantum chip quiet.</p>
+      <p>Superconducting qubits lose information as tiny vibrations in the chip. My design is a multi-zone phononic crystal: rings of patterned silicon around the qubit. Each ring blocks its own slice of frequencies, and the slices overlap.</p>
+      <p>In simulation it blocks 3.7 to 7.7 GHz. That is about three times the bandwidth reported for shields that have been built and tested.</p>
+      <div class="tuner js-only">
+        <p class="readout" aria-hidden="true"><b id="ghz">5.50 GHz</b> <span id="verdict"></span></p>
+        <canvas id="curve" aria-hidden="true"></canvas>
+        <input id="freq" type="range" min="2.5" max="8.5" step="0.025" value="5.5" aria-label="Vibration frequency in gigahertz">
+        <p class="hint">Drag to change the frequency. The curve is the simulated transmission of the wide-band design; the moving dots illustrate it.</p>
+      </div>
+    </div>
+    <div class="wrap wafyr-foot">
+      <img src="img/wafyr.webp" width="1200" height="675" loading="lazy" alt="Render of a round gold and black patterned membrane with a glowing qubit at its center">
+      <div>
+        <h3>What is proven, and what isn't</h3>
+        <p>This is simulation work. Nothing has been fabricated or measured yet. The design came through finite-element band structures, wave transmission, and five simulated chips with random manufacturing errors. All five held the band.</p>
+        <p>I set the goals, the constraints and the test plan, and directed an AI coding assistant that wrote and ran the simulation code.</p>
+        <p class="stack">Python, finite-element analysis, Monte Carlo. The render is stylized.</p>
+      </div>
+    </div>
+  </article>
+
+  <article id="reenvision" class="chapter wrap" aria-labelledby="re-h">
+    <header>
+      <h2 id="re-h">ReEnvision</h2>
+      <p class="pitch">A student-run nonprofit bringing AI education to underserved communities. I'm the founder, and a full-stack developer on its web app and its website.</p>
+    </header>
+    <div class="screens">
+      <div>
+        <img class="grow" src="img/app-lobby.webp" width="1440" height="820" loading="lazy" alt="The ReEnvision app lobby: a pixel-art bear on a snowy podium, with quests, a class code box and a Play button">
+        <div class="two">
+          <div>
+            <h3>The web app</h3>
+            <p>A free game that teaches how AI works. I built the lobby, the course map, the arcade games, live classroom battles, and student and teacher accounts whose permissions are enforced in the database. It is made to run on school Chromebooks and opens to the public soon.</p>
+            <p class="stack">React, TypeScript, Vite, Supabase, Playwright</p>
+          </div>
+          <div>
+            <h3>The website</h3>
+            <p>I'm one of the developers behind re-envision.org, the nonprofit's public home.</p>
+            <p class="links"><a href="https://www.re-envision.org/" rel="noopener">Visit re-envision.org</a></p>
+            <p class="stack">Next.js, Tailwind</p>
+          </div>
         </div>
       </div>
-    </article>
-
-    <div class="pair">
-      <article>
-        <a class="shot" href="https://warpstudy.netlify.app/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/warpstudy.webp" width="1200" height="800" loading="lazy" alt=""></a>
-        <h3><a href="https://warpstudy.netlify.app/" rel="noopener">WarpStudy</a></h3>
-        <p>Turns your notes into a short lesson and then a spaceship race. A black hole swallows every idea you miss, and you fly in to win them back. No account, no ads, no tracking.</p>
-        <p class="stack">TypeScript, Vite</p>
-      </article>
-      <article>
-        <a class="shot" href="https://github.com/robertpierson/daily-digs" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/dailydigs.webp" width="1200" height="800" loading="lazy" alt=""></a>
-        <h3><a href="https://github.com/robertpierson/daily-digs" rel="noopener">Daily Digs</a></h3>
-        <p>A daily word game where rarer answers dig deeper. Every answer is judged by an AI model running on my own PC at home.</p>
-        <p class="stack">JavaScript, Supabase, Ollama</p>
-      </article>
+      <div class="stacked">
+        <img src="img/app-map.webp" width="1440" height="820" loading="lazy" alt="Course map in the app: a winding path of lessons across an island, with castles for unit tests">
+        <img src="img/app-game.webp" width="1440" height="820" loading="lazy" alt="Star Blaster, one of the arcade games: a bear flying a rocket past robot fish">
+      </div>
     </div>
-
-    <article class="reenvision">
+    <div class="curriculum">
       <div>
-        <h3><a href="https://www.re-envision.org/" rel="noopener">ReEnvision</a></h3>
-        <p>A student-run nonprofit that brings AI education to underserved communities. I'm the founder, and I built its learning app. Our in-class bootcamps have reached more than 100 people.</p>
-        <p>The curriculum is open. Each block is a unit you can read right now, and each stripe in it is a lesson.</p>
+        <h3>The curriculum</h3>
+        <p>It's open. Each block is a unit you can read right now, and each stripe in it is a lesson. Our in-class bootcamps have reached more than 100 people.</p>
         <p class="links"><a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/courses.html" rel="noopener">Open the course index</a></p>
       </div>
-      <div class="curriculum">
-        <ul id="units">
-          <li><span>Deep learning</span>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit1.html" aria-label="Deep learning, unit 1: Neural network foundations"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit2.html" aria-label="Deep learning, unit 2: Forward propagation and loss functions"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit3.html" aria-label="Deep learning, unit 3: Backpropagation and gradient descent"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit4.html" aria-label="Deep learning, unit 4: Optimization algorithms"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit5.html" aria-label="Deep learning, unit 5: Regularization techniques"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit6.html" aria-label="Deep learning, unit 6: Convolutional neural networks: the basics"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit7.html" aria-label="Deep learning, unit 7: Recurrent networks and sequence modeling"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit8.html" aria-label="Deep learning, unit 8: Training deep networks in practice"></a>
-          </li>
-          <li><span>Foundation models</span>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit1.html" aria-label="Foundation models, unit 1: Foundation models and the pretrain-then-adapt paradigm"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit2.html" aria-label="Foundation models, unit 2: The transformer architecture, in detail"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit3.html" aria-label="Foundation models, unit 3: Tokenization and embeddings"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit4.html" aria-label="Foundation models, unit 4: Pretraining objectives"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit5.html" aria-label="Foundation models, unit 5: Scaling laws and architecture design"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit6.html" aria-label="Foundation models, unit 6: Fine-tuning and transfer learning"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit7.html" aria-label="Foundation models, unit 7: Parameter-efficient fine-tuning and instruction tuning"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit8.html" aria-label="Foundation models, unit 8: Evaluation, alignment, and deployment"></a>
-          </li>
-          <li><span>Text processing</span>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit1.html" aria-label="Text processing, unit 1: Text preprocessing and tokenization fundamentals"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit2.html" aria-label="Text processing, unit 2: Classical NLP: Bag-of-Words, TF-IDF, n-grams"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit3.html" aria-label="Text processing, unit 3: Word embeddings and semantic similarity"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit4.html" aria-label="Text processing, unit 4: Language modeling with RNNs and LSTMs"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit5.html" aria-label="Text processing, unit 5: Transformer-based NLP applied: BERT vs GPT"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit6.html" aria-label="Text processing, unit 6: Named entity recognition and text classification"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit7.html" aria-label="Text processing, unit 7: Sequence-to-sequence: machine translation and summarization"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit8.html" aria-label="Text processing, unit 8: Building NLP applications: sentiment, chatbots, and RAG"></a>
-          </li>
-          <li><span>Computer vision</span>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit1.html" aria-label="Computer vision, unit 1: Image representation and preprocessing fundamentals"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit2.html" aria-label="Computer vision, unit 2: Classical computer vision: edges, filters, features"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit3.html" aria-label="Computer vision, unit 3: CNN architectures for image classification"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit4.html" aria-label="Computer vision, unit 4: Object detection fundamentals"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit5.html" aria-label="Computer vision, unit 5: Image segmentation: semantic and instance"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit6.html" aria-label="Computer vision, unit 6: Vision transformers and modern architectures"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit7.html" aria-label="Computer vision, unit 7: Generative vision models: GANs and diffusion"></a>
-            <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit8.html" aria-label="Computer vision, unit 8: Building computer vision applications"></a>
-          </li>
-        </ul>
+      <div>
+<ul id="units">
+      <li><span>Deep learning</span>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit1.html" aria-label="Deep learning, unit 1: Neural network foundations"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit2.html" aria-label="Deep learning, unit 2: Forward propagation and loss functions"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit3.html" aria-label="Deep learning, unit 3: Backpropagation and gradient descent"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit4.html" aria-label="Deep learning, unit 4: Optimization algorithms"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit5.html" aria-label="Deep learning, unit 5: Regularization techniques"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit6.html" aria-label="Deep learning, unit 6: Convolutional neural networks: the basics"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit7.html" aria-label="Deep learning, unit 7: Recurrent networks and sequence modeling"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-1-deep-learning/unit8.html" aria-label="Deep learning, unit 8: Training deep networks in practice"></a>
+      </li>
+      <li><span>Foundation models</span>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit1.html" aria-label="Foundation models, unit 1: Foundation models and the pretrain-then-adapt paradigm"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit2.html" aria-label="Foundation models, unit 2: The transformer architecture, in detail"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit3.html" aria-label="Foundation models, unit 3: Tokenization and embeddings"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit4.html" aria-label="Foundation models, unit 4: Pretraining objectives"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit5.html" aria-label="Foundation models, unit 5: Scaling laws and architecture design"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit6.html" aria-label="Foundation models, unit 6: Fine-tuning and transfer learning"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit7.html" aria-label="Foundation models, unit 7: Parameter-efficient fine-tuning and instruction tuning"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-2-foundational-models/unit8.html" aria-label="Foundation models, unit 8: Evaluation, alignment, and deployment"></a>
+      </li>
+      <li><span>Text processing</span>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit1.html" aria-label="Text processing, unit 1: Text preprocessing and tokenization fundamentals"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit2.html" aria-label="Text processing, unit 2: Classical NLP: Bag-of-Words, TF-IDF, n-grams"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit3.html" aria-label="Text processing, unit 3: Word embeddings and semantic similarity"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit4.html" aria-label="Text processing, unit 4: Language modeling with RNNs and LSTMs"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit5.html" aria-label="Text processing, unit 5: Transformer-based NLP applied: BERT vs GPT"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit6.html" aria-label="Text processing, unit 6: Named entity recognition and text classification"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit7.html" aria-label="Text processing, unit 7: Sequence-to-sequence: machine translation and summarization"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-3-text-processing/unit8.html" aria-label="Text processing, unit 8: Building NLP applications: sentiment, chatbots, and RAG"></a>
+      </li>
+      <li><span>Computer vision</span>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit1.html" aria-label="Computer vision, unit 1: Image representation and preprocessing fundamentals"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit2.html" aria-label="Computer vision, unit 2: Classical computer vision: edges, filters, features"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit3.html" aria-label="Computer vision, unit 3: CNN architectures for image classification"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit4.html" aria-label="Computer vision, unit 4: Object detection fundamentals"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit5.html" aria-label="Computer vision, unit 5: Image segmentation: semantic and instance"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit6.html" aria-label="Computer vision, unit 6: Vision transformers and modern architectures"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit7.html" aria-label="Computer vision, unit 7: Generative vision models: GANs and diffusion"></a>
+        <a href="https://robertpierson.github.io/reenvision-app-curriculum-pages/course-4-computer-vision/unit8.html" aria-label="Computer vision, unit 8: Building computer vision applications"></a>
+      </li>
+    </ul>
         <p id="unit-title" aria-hidden="true">4 courses, 32 units, 96 lessons</p>
       </div>
-    </article>
+    </div>
+  </article>
 
-    <article class="bigthings">
+  <section class="wrap more" aria-label="More work">
+    <article>
+      <a class="shot" href="https://warpstudy.netlify.app/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/warpstudy.webp" width="1200" height="800" loading="lazy" alt=""></a>
+      <h2><a href="https://warpstudy.netlify.app/" rel="noopener">WarpStudy</a></h2>
+      <p>Turns your notes into a short lesson and then a spaceship race. A black hole swallows every idea you miss, and you fly in to win them back. I designed the game and directed Claude Code to build it, then entered it in the ConstructEd 2026 hackathon.</p>
+      <p class="links"><a href="https://warpstudy.netlify.app/" rel="noopener">Play it</a> <a href="https://devpost.com/software/temp-8fcvdz" rel="noopener">Read the story on Devpost</a></p>
+    </article>
+    <article>
       <a class="shot" href="https://www.bigthingssoftware.org/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/bigthings.webp" width="1280" height="800" loading="lazy" alt=""></a>
-      <div>
-        <h3><a href="https://www.bigthingssoftware.org/" rel="noopener">Big Things</a></h3>
-        <p>The website I built for a nonprofit that gives community software the exposure and support it can't get alone.</p>
-      </div>
+      <h2><a href="https://www.bigthingssoftware.org/" rel="noopener">Big Things</a></h2>
+      <p>The website I built for a nonprofit that gives community software the exposure and support it can't get alone.</p>
     </article>
-
-    <div class="smaller">
-      <h3>Smaller builds</h3>
+    <div class="clubs">
+      <h2>For school clubs</h2>
       <ul>
-        <li><a href="https://github.com/robertpierson/jim" rel="noopener">Jim</a> <span>A lifting tracker with a leaderboard, made for my friends</span></li>
         <li><a href="https://github.com/robertpierson/oths-ai-club" rel="noopener">AI &amp; Machine Learning Club</a> <span>The club's website</span></li>
+        <li><a href="https://github.com/robertpierson/AICLubDemo" rel="noopener">Learning to play</a> <span>Neural networks teaching themselves Flappy Bird and Snake, live</span></li>
         <li><a href="https://github.com/robertpierson/oths-geography-club" rel="noopener">Geography Club</a> <span>The club's website</span></li>
       </ul>
     </div>
@@ -217,12 +261,12 @@
         </div>
         <dl>
           <div><dt>Chief Technology Officer</dt><dd>VYTL, a virtual enterprise company</dd></div>
-          <div><dt>Founder</dt><dd>ReEnvision</dd></div>
+          <div><dt>Founder</dt><dd>ReEnvision, and full-stack developer on its app and website</dd></div>
           <div><dt>Vice President</dt><dd>OTHS AI &amp; Machine Learning Club</dd></div>
           <div><dt>Officer</dt><dd>OTHS Geography Club</dd></div>
           <div><dt>Winner, 2024&ndash;2025</dt><dd>OTHS Stock Trading Competition, hosted by Stephen Milkowski</dd></div>
           <div><dt>Certified</dt><dd>Fundamentals of Digital Marketing, Google Digital Garage</dd></div>
-          <div><dt>Builds with</dt><dd>TypeScript, JavaScript, React, Next.js, Supabase, Postgres, Electron, Tailwind, Vercel</dd></div>
+          <div><dt>Builds with</dt><dd>TypeScript, JavaScript, React, Next.js, Supabase, Postgres, Electron, Tailwind, Vercel, Python</dd></div>
         </dl>
       </div>
     </div>
@@ -232,11 +276,12 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Hiring, admitting or building something?</h2>
+    <h2 id="ask">Hiring, admitting or building something?</h2>
     <p class="mail"><a href="mailto:robertpierson196@gmail.com">robertpierson196<wbr>@gmail.com</a></p>
     <p class="foot-links">
       <a href="https://www.linkedin.com/in/robert-pierson-286515358" rel="me noopener">LinkedIn, 500+ connections</a>
       <a href="https://github.com/robertpierson" rel="me noopener">GitHub</a>
+      <a href="https://devpost.com/robertpierson196" rel="me noopener">Devpost</a>
       <a href="https://github.com/robertpierson/robertpierson.github.io" rel="noopener">How this page works</a>
     </p>
   </div>
