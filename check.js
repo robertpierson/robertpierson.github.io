@@ -15,6 +15,8 @@ for (let run = 0; run < 20; run++) {
 }
 
 const w = new World();
+w.restart(2.5);
+assert.ok(w.gap(5) < w.gap(0) && w.gap(500) === 76, 'race gaps must narrow, but stay flyable');
 w.challenge();
 while (!w.over) w.step();
 assert.equal(w.player.alive, false, 'a player who never flaps must fall');
